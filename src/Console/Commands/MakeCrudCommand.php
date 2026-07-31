@@ -193,13 +193,51 @@ class MakeCrudCommand extends Command
 
     protected function generateDuskTest(string $modelName, string $modelVar, string $modelPluralVar, array $fields): void
     {
+        $faker = \Illuminate\Container\Container::getInstance()->make(\Faker\Generator::class);
+
+        $duskCreateTypes = "";
+        $duskReadAsserts = "";
+        $firstField = $fields[0] ?? 'id';
+        $firstFieldValue = "";
+
+        foreach ($fields as $index => $field) {
+            // Gera um valor fictício aleatório baseado no nome do campo ou texto simples
+            $fakeValue = match (strtolower($field)) {
+                'titulo', 'title', 'nome', 'name' => $faker->sentence(3),
+                'autor', 'author' => $faker->name(),
+                'ano', 'year' => (string) $faker->year(),
+                'email' => $faker->safeEmail(),
+                'descricao', 'description' => $faker->paragraph(1),
+                default => $faker->word(),
+            };
+
+            // Escapa aspas para não quebrar a string PHP gerada
+            $fakeValue = addslashes($fakeValue);
+
+            if ($index === 0) {
+                $firstFieldValue = $fakeValue;
+            }
+
+            // Gera a linha de preenchimento para o Create
+            $duskCreateTypes .= "                ->typeSlowly('{$field}', '{$fakeValue}')\n";
+
+            // Gera as asserções para o Read
+            if ($index > 0) {
+                $duskReadAsserts .= "                ->assertSee('{$fakeValue}')\n";
+            }
+        }
+
+        // Remove a última quebra de linha do Read Assert
+        $duskReadAsserts = rtrim($duskReadAsserts, "\n");
+
         $content = $this->getStubContent('dusk.stub', [
             'modelName' => $modelName,
             'modelVar' => $modelVar,
             'modelPluralVar' => $modelPluralVar,
-            'firstField' => $fields[0] ?? 'titulo',
-            'secondField' => $fields[1] ?? 'autor',
-            'thirdField' => $fields[2] ?? 'ano'
+            'firstField' => $firstField,
+            'firstFieldValue' => $firstFieldValue,
+            'duskCreateTypes' => $duskCreateTypes,
+            'duskReadAsserts' => $duskReadAsserts,
         ]);
 
         File::ensureDirectoryExists(base_path('tests/Browser'));

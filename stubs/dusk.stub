@@ -21,29 +21,25 @@ class {{ modelName }}CrudTest extends DuskTestCase
                 
             // Create
             $browser->visit('/{{ modelPluralVar }}/create')
-                ->typeSlowly('{{ firstField }}', '2001: Uma odisséia no espaço')
-                ->typeSlowly('{{ secondField }}', 'Arthur C. Clarke')
-                ->typeSlowly('{{ thirdField }}', '1968')
-                ->press('Enviar')
+{{ duskCreateTypes }}                ->press('Enviar')
                 ->assertPathIs('/{{ modelPluralVar }}')
-                ->assertSee('2001: Uma odisséia no espaço');
+                ->assertSee('{{ firstFieldValue }}');
 
             // Read
-            $browser->clickLink('2001: Uma odisséia no espaço')
-                ->assertSee('Arthur C. Clarke')
-                ->assertSee('1968');
+            $browser->clickLink('{{ firstFieldValue }}')
+{{ duskReadAsserts }};
 
             // Update
             $browser->clickLink('Editar')
-                ->typeSlowly('{{ firstField }}', '2001: Uma odisséia no espaço - Edição Revisada')
+                ->typeSlowly('{{ firstField }}', '{{ firstFieldValue }} - Editado')
                 ->press('Enviar')
-                ->assertSee('2001: Uma odisséia no espaço - Edição Revisada');
+                ->assertSee('{{ firstFieldValue }} - Editado');
 
             // Delete
             $browser->press('Apagar')
                 ->acceptDialog()
                 ->assertPathIs('/{{ modelPluralVar }}')
-                ->assertDontSee('2001: Uma odisséia no espaço - Edição Revisada');
+                ->assertDontSee('{{ firstFieldValue }} - Editado');
         });
     }
 }
