@@ -1,0 +1,49 @@
+<?php
+
+namespace Tests\Browser;
+
+use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Laravel\Dusk\Browser;
+use Tests\DuskTestCase;
+use App\Models\{{ modelName }};
+
+class {{ modelName }}CrudTest extends DuskTestCase
+{
+    public function test_crud_{{ modelPluralVar }}(): void
+    {
+        $this->browse(function (Browser $browser) {
+            // Login
+            $browser->visit('/')
+                ->clickLink('Entrar')
+                ->waitFor('#loginUsuario')
+                ->typeSlowly('#loginUsuario', '111111')
+                ->press('Login');
+                
+            // Create
+            $browser->visit('/{{ modelPluralVar }}/create')
+                ->typeSlowly('{{ firstField }}', '2001: Uma odisséia no espaço')
+                ->typeSlowly('{{ secondField }}', 'Arthur C. Clarke')
+                ->typeSlowly('{{ thirdField }}', '1968')
+                ->press('Enviar')
+                ->assertPathIs('/{{ modelPluralVar }}')
+                ->assertSee('2001: Uma odisséia no espaço');
+
+            // Read
+            $browser->clickLink('2001: Uma odisséia no espaço')
+                ->assertSee('Arthur C. Clarke')
+                ->assertSee('1968');
+
+            // Update
+            $browser->clickLink('Editar')
+                ->typeSlowly('{{ firstField }}', '2001: Uma odisséia no espaço - Edição Revisada')
+                ->press('Enviar')
+                ->assertSee('2001: Uma odisséia no espaço - Edição Revisada');
+
+            // Delete
+            $browser->press('Apagar')
+                ->acceptDialog()
+                ->assertPathIs('/{{ modelPluralVar }}')
+                ->assertDontSee('2001: Uma odisséia no espaço - Edição Revisada');
+        });
+    }
+}

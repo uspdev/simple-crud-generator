@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\{{ modelName }};
+
+class {{ modelName }}Controller extends Controller
+{
+    public function index(Request $request){
+        if($request->has('search')){
+            ${{ modelPluralVar }} = {{ modelName }}::where('{{ firstField }}','like','%'.$request->search.'%')->get();
+        } else {
+            ${{ modelPluralVar }} = {{ modelName }}::all();
+        }
+
+        return view('{{ modelPluralVar }}.index',[
+            '{{ modelPluralVar }}' => ${{ modelPluralVar }}
+        ]);
+    }
+
+    public function create(){
+        return view('{{ modelPluralVar }}.create');
+    }
+
+    public function store(Request $request){
+        ${{ modelVar }} = new {{ modelName }};
+        {{ assignments }}        
+        ${{ modelVar }}->user_id = auth()->id();
+        ${{ modelVar }}->save();
+        return redirect('/{{ modelPluralVar }}');
+    }
+
+    public function show({{ modelName }} ${{ modelVar }}){
+        return view('{{ modelPluralVar }}.show',[
+            '{{ modelVar }}' => ${{ modelVar }}
+        ]);
+    }
+
+    public function edit({{ modelName }} ${{ modelVar }}){
+        return view('{{ modelPluralVar }}.edit',[
+            '{{ modelVar }}' => ${{ modelVar }}
+        ]);
+    }
+
+    public function update(Request $request, {{ modelName }} ${{ modelVar }}){
+        {{ assignments }}        
+        ${{ modelVar }}->user_id = auth()->id();
+        ${{ modelVar }}->save();
+        return redirect("/{{ modelPluralVar }}/{${{ modelVar }}->id}");
+    }
+
+    public function destroy({{ modelName }} ${{ modelVar }})
+    {
+        ${{ modelVar }}->delete();
+        return redirect('/{{ modelPluralVar }}');
+    }
+}

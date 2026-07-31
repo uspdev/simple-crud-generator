@@ -1,0 +1,33 @@
+{
+    "name": "uspdev/simple-crud-generator",
+    "description": "Gerador de CRUD automatizado para projetos da USPdev.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Thiago Gomes Verissimo",
+            "email": "verissimotgv@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/support": "^10.0|^11.0|^12",
+        "uspdev/laravel-usp-theme": "^2",
+        "uspdev/senhaunica-socialite": "^4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Uspdev\\SimpleCrudGenerator\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Uspdev\\SimpleCrudGenerator\\SimpleCrudGeneratorServiceProvider"
+            ]
+        }
+    },
+    "require-dev": {
+        "laravel/dusk": "^8.6"
+    }
+}

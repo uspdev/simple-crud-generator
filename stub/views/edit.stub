@@ -1,0 +1,10 @@
+@extends('laravel-usp-theme::master')
+
+@section('content')
+
+<form method="POST" action="/{{ modelPluralVar }}/{{ ${{ modelVar }}->id }}">
+    @csrf
+    @method('PATCH')
+{{ editInputs }}    <button type="submit">Enviar</button>
+</form>
+@endsection

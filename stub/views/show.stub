@@ -1,0 +1,13 @@
+@extends('laravel-usp-theme::master')
+
+@section('content')
+
+{{ showDetails }}<a href="/{{ modelPluralVar }}">Voltar</a>
+<a href="/{{ modelPluralVar }}/{{ ${{ modelVar }}->id }}/edit">Editar</a> <br>
+
+<form action="/{{ modelPluralVar }}/{{ ${{ modelVar }}->id }} " method="post">
+    @csrf
+    @method('delete')
+    <button type="submit" onclick="return confirm('Tem certeza?');">Apagar</button> 
+</form>
+@endsection
