@@ -11,7 +11,7 @@
     ],
     "require": {
         "php": "^8.1",
-        "illuminate/support": "^10.0|^11.0|^12",
+        "illuminate/support": "^10.0|^11.0|^12|^13",
         "uspdev/laravel-usp-theme": "^2",
         "uspdev/senhaunica-socialite": "^4"
     },
