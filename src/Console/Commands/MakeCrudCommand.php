@@ -53,13 +53,14 @@ class MakeCrudCommand extends Command
 
     protected function getStubContent(string $stubPath, array $replacements): string
     {
-        $path = __DIR__ . "/../../../../stubs/{$stubPath}";
+        $path = __DIR__ . "/../../../stubs/{$stubPath}";
+        if (!File::exists($path)) {
+            throw new \Exception("Stub não encontrado em: {$path}");
+        }
         $content = File::get($path);
-
         foreach ($replacements as $key => $value) {
             $content = str_replace("{{ {$key} }}", $value, $content);
         }
-
         return $content;
     }
 
