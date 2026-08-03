@@ -68,7 +68,7 @@ class MakeCrudCommand extends Command
     {
         $fieldsSchema = "";
         foreach ($fields as $field) {
-            $fieldsSchema .= "\$table->string('{$field}');\n";
+            $fieldsSchema .= "            \$table->string('{$field}');\n";
         }
 
         $content = $this->getStubContent('migration.stub', [
@@ -95,7 +95,7 @@ class MakeCrudCommand extends Command
     {
         $assignments = "";
         foreach ($fields as $field) {
-            $assignments .= "\${$modelVar}->{$field} = \$request->{$field};\n";
+            $assignments .= "        \${$modelVar}->{$field} = \$request->{$field};\n";
         }
 
         $content = $this->getStubContent('controller.stub', [
