@@ -1,0 +1,9 @@
+use App\Http\Controllers\{{ modelName }}Controller;
+
+Route::get('/{{ modelPluralVar }}', [{{ modelName }}Controller::class, 'index']);
+Route::get('/{{ modelPluralVar }}/create', [{{ modelName }}Controller::class, 'create']);
+Route::post('/{{ modelPluralVar }}', [{{ modelName }}Controller::class, 'store']);
+Route::get('/{{ modelPluralVar }}/{{{ modelVar }}}', [{{ modelName }}Controller::class, 'show']);
+Route::get('/{{ modelPluralVar }}/{{{ modelVar }}}/edit', [{{ modelName }}Controller::class, 'edit']);
+Route::patch('/{{ modelPluralVar }}/{{{ modelVar }}}', [{{ modelName }}Controller::class, 'update']);
+Route::delete('/{{ modelPluralVar }}/{{{ modelVar }}}', [{{ modelName }}Controller::class, 'destroy']);

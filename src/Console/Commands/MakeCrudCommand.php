@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\File;
 class MakeCrudCommand extends Command
 {
     protected $signature = 'scg';
-    protected $description = 'Gera um CRUD completo no padrão USP Dev via Stubs';
+    protected $description = 'Gera um CRUD completo no padrão USPdev';
 
     protected array $generatedFiles = [];
 
@@ -44,7 +44,7 @@ class MakeCrudCommand extends Command
         $this->generateDuskTest($modelName, $modelVar, $modelPluralVar, $fields);
         $this->appendRoutes($modelName, $modelPluralVar, $modelVar);
 
-        $this->info("\n🚀 CRUD gerado com sucesso!\n");
+        $this->info("\nCRUD gerado com sucesso!\n");
         $this->info("Arquivos criados ou alterados:");
         foreach ($this->generatedFiles as $file) {
             $this->line(" - {$file}");
@@ -68,7 +68,7 @@ class MakeCrudCommand extends Command
     {
         $fieldsSchema = "";
         foreach ($fields as $field) {
-            $fieldsSchema .= "            \$table->string('{$field}');\n";
+            $fieldsSchema .= "\$table->string('{$field}');\n";
         }
 
         $content = $this->getStubContent('migration.stub', [
@@ -95,7 +95,7 @@ class MakeCrudCommand extends Command
     {
         $assignments = "";
         foreach ($fields as $field) {
-            $assignments .= "        \${$modelVar}->{$field} = \$request->{$field};\n";
+            $assignments .= "\${$modelVar}->{$field} = \$request->{$field};\n";
         }
 
         $content = $this->getStubContent('controller.stub', [
@@ -249,14 +249,11 @@ class MakeCrudCommand extends Command
     {
         $routesPath = base_path('routes/web.php');
 
-        $routes = "\nuse App\Http\Controllers\\{$modelName}Controller;\n\n";
-        $routes .= "Route::get('/{$modelPluralVar}', [{$modelName}Controller::class,'index']);\n";
-        $routes .= "Route::get('/{$modelPluralVar}/create', [{$modelName}Controller::class,'create']);\n";
-        $routes .= "Route::post('/{$modelPluralVar}', [{$modelName}Controller::class,'store']);\n";
-        $routes .= "Route::get('/{$modelPluralVar}/{{$modelVar}}', [{$modelName}Controller::class,'show']);\n";
-        $routes .= "Route::get('/{$modelPluralVar}/{{$modelVar}}/edit', [{$modelName}Controller::class,'edit']);\n";
-        $routes .= "Route::patch('/{$modelPluralVar}/{{$modelVar}}', [{$modelName}Controller::class,'update']);\n";
-        $routes .= "Route::delete('/{$modelPluralVar}/{{$modelVar}}', [{$modelName}Controller::class,'destroy']);\n";
+        $routes = "\n" . $this->getStubContent('routes.stub', [
+            'modelName' => $modelName,
+            'modelPluralVar' => $modelPluralVar,
+            'modelVar' => $modelVar,
+        ]) . "\n";
 
         File::append($routesPath, $routes);
         $this->generatedFiles[] = "routes/web.php (atualizado)";

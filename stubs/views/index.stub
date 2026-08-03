@@ -1,4 +1,4 @@
-@extends('laravel-usp-theme::master')
+@extends('layout')
 
 @section('content')
 <a href="/{{ modelPluralVar }}/create" class="btn btn-success">Cadastrar novo {{ modelVar }}</a><br><br>

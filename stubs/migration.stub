@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::create('{{ tableName }}', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            {{ fieldsSchema }}            
-
+            {{ fieldsSchema }}
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users')->nullOnDelete();
         });

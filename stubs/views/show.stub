@@ -1,4 +1,4 @@
-@extends('laravel-usp-theme::master')
+@extends('layout')
 
 @section('content')
 
