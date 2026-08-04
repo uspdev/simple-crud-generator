@@ -25,8 +25,18 @@ class {{ modelName }}CrudTest extends DuskTestCase
                 ->assertPathIs('/{{ modelPluralVar }}')
                 ->assertSee('{{ firstFieldValue }}');
 
-            // Read
-            $browser->clickLink('{{ firstFieldValue }}')
+            // Read Index (search)
+            $browser->visit('/{{ modelPluralVar }}')
+                ->type('search', '{{ firstFieldValue }}')
+                ->press('Buscar')
+                ->assertSee('{{ firstFieldValue }}')
+                ->type('search', 'TextoInexistenteXYZ')
+                ->press('Buscar')
+                ->assertDontSee('{{ firstFieldValue }}');
+
+            // Read Show
+            $browser->visit('/{{ modelPluralVar }}')
+                ->clickLink('{{ firstFieldValue }}')
 {{ duskReadAsserts }};
 
             // Update
