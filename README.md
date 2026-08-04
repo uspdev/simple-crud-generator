@@ -1,4 +1,4 @@
-# Simple CRUD Generator (`uspdev/simple-crud-generator`)
+## Simple CRUD Generator (`uspdev/simple-crud-generator`)
 
 Pacote Laravel para automação e padronização da geração de estruturas CRUD (Model, Migration, Controller, Views Blade com tema USP, FormRequest, Rotas e Testes Dusk) seguindo as convenções da **USP Dev**.
 
