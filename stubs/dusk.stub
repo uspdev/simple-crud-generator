@@ -9,6 +9,7 @@ use App\Models\{{ modelName }};
 
 class {{ modelName }}CrudTest extends DuskTestCase
 {
+    use DatabaseMigrations;
     public function test_crud_{{ modelPluralVar }}(): void
     {
         $this->browse(function (Browser $browser) {
