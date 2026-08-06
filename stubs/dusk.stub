@@ -28,10 +28,10 @@ class {{ modelName }}CrudTest extends DuskTestCase
             // Read Index (search)
             $browser->visit('/{{ modelPluralVar }}')
                 ->type('search', '{{ firstFieldValue }}')
-                ->press('Buscar')
+                ->press('Pesquisar')
                 ->assertSee('{{ firstFieldValue }}')
                 ->type('search', 'TextoInexistenteXYZ')
-                ->press('Buscar')
+                ->press('Pesquisar')
                 ->assertDontSee('{{ firstFieldValue }}');
 
             // Read Show
