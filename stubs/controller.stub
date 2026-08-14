@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\{{ modelName }};
+use App\Http\Requests\{{ modelName }}Request;
 
 class {{ modelName }}Controller extends Controller
 {
@@ -23,7 +24,7 @@ class {{ modelName }}Controller extends Controller
         return view('{{ modelPluralVar }}.create');
     }
 
-    public function store(Request $request){
+    public function store({{ modelName }}Request $request){
         ${{ modelVar }} = new {{ modelName }};
 {{ assignments }}        
         ${{ modelVar }}->user_id = auth()->id();
@@ -43,7 +44,7 @@ class {{ modelName }}Controller extends Controller
         ]);
     }
 
-    public function update(Request $request, {{ modelName }} ${{ modelVar }}){
+    public function update({{ modelName }}Request $request, {{ modelName }} ${{ modelVar }}){
 {{ assignments }}        
         ${{ modelVar }}->user_id = auth()->id();
         ${{ modelVar }}->save();
